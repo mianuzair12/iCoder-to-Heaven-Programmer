@@ -1,0 +1,10 @@
+.error{
+    color: red;
+}
+
+:host {
+  display: block;
+  background-image: url('/assets/image/signup.jpg');
+  padding: 15px 0;
+  height: 90vh;
+}

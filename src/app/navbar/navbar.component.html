@@ -1,0 +1,63 @@
+<nav class="navbar navbar-expand-lg navbar-dark " style="background-color: rgba(32, 45, 100, 0.932);">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink='' *ngIf="!serviceServices.isRoboticsTechnology ">iCoder</a>
+    <a class="navbar-brand" routerLink='' *ngIf="serviceServices.isRoboticsTechnology">WellCome to Developer</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" *ngIf="!serviceServices.isRoboticsTechnology">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink=''>Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink='about'>About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink='login'>Our Topic</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " routerLink='contact'>Contact</a>
+        </li>
+      </ul>
+      <!-- <ul class="navbar-nav me-auto mb-2 mb-lg-0" *ngIf="isContactPage">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/contact">Contact</a>
+        </li>
+      </ul> -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" *ngIf="serviceServices.isRoboticsTechnology">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/">Home</a>
+        </li>
+
+         <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="true">
+            Topics
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="robotics">Robotics</a></li>
+            <li><a class="dropdown-item" routerLink="ai">Artificial Intelligence</a></li>
+            <li><a class="dropdown-item" routerLink="speechrecogination">Speech Recogination</a></li>
+            <li><a class="dropdown-item" href="#">Wordpress Wecb Design</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div  *ngIf="serviceServices.isRoboticsTechnology">
+        <span class="text-light me-4 fs-5">{{serviceServices.username}}</span>
+</div>
+ <div *ngIf="serviceServices.isRoboticsTechnology">
+  <button class="btn btn-danger" (click)="logout()">Logout</button>
+ </div>
+      <form class="d-flex me-3" role="search" *ngIf="!serviceServices.isRoboticsTechnology">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-danger" type="submit">Search</button>
+      </form>
+      <div class="mx-2" *ngIf="!serviceServices.isRoboticsTechnology||!serviceServices.username">
+        <button class="btn btn-danger me-3" data-bs-toggle="modal" data-bs-target="#loginModal" routerLink="login">Login</button>
+        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#signupModal" routerLink="signup">SignUp</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>
